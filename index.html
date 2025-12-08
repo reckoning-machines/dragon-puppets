@@ -26,14 +26,13 @@
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
-            line-height: 1.6;
         }
 
-        /* Top Thumbnail Reel – now perfect on mobile */
+        /* Horizontal thumbnail reel – works flawlessly on mobile */
         .reel {
             overflow-x: auto;
             white-space: nowrap;
-            padding: 12px 4px 16px;
+            padding: 16px 8px;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
@@ -43,69 +42,68 @@
         }
 
         .reel img {
-            height: 110px;
-            border-radius: 14px;
-            margin-right: 10px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-            transition: transform 0.3s;
+            height: 120px;
+            border-radius: 16px;
+            margin-right: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+            display: inline-block;
+            vertical-align: middle;
         }
 
-        .reel img:hover {
-            transform: scale(1.08);
-        }
-
-        /* Header */
         header {
             text-align: center;
-            padding: 2rem 1rem 2.5rem;
+            padding: 2rem 1rem 3rem;
         }
 
         .avatar {
-            width: 140px;
-            height: 140px;
+            width: 180px;
+            height: 180px;
             border-radius: 50%;
-            border: 5px solid var(--accent);
-            box-shadow: 0 0 30px rgba(157, 78, 221, 0.6);
+            border: 6px solid var(--accent);
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.7);
         }
 
         .name {
-            font-size: 2.8rem;
+            font-size: 3.4rem;
             font-weight: 900;
             background: linear-gradient(90deg, #9d4edd, #ff3366);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin: 1rem 0 0.4rem;
+            margin: 1rem 0 0.5rem;
         }
 
         .handle {
             color: var(--muted);
-            font-size: 1.1rem;
+            font-size: 1.2rem;
         }
 
-        /* Main Layout – stacks perfectly on mobile */
-        .container {
-            max-width: 100%;
-            padding: 0 1rem 3rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        /* Main content – always stacks cleanly on mobile */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 4rem;
+            display: grid;
             gap: 2.5rem;
+            grid-template-columns: 1fr;
         }
 
-        .form-card,
-        .gallery {
-            width: 100%;
-            max-width: 560px;
+        @media (min-width: 900px) {
+            main {
+                grid-template-columns: 1fr 420px;
+            }
+        }
+
+        .form-card {
             background: var(--card);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
             border: 1px solid #33334d;
         }
 
         h2 {
-            font-size: 1.9rem;
+            font-size: 2rem;
             color: white;
             text-align: center;
             margin-bottom: 0.8rem;
@@ -114,16 +112,14 @@
         .subtitle {
             text-align: center;
             color: var(--muted);
-            margin-bottom: 1.8rem;
-            font-size: 1rem;
+            margin-bottom: 2rem;
         }
 
         label {
             display: block;
-            margin: 1.4rem 0 0.6rem;
+            margin: 1.6rem 0 0.6rem;
             color: var(--muted);
             font-weight: 500;
-            font-size: 1rem;
         }
 
         input,
@@ -133,7 +129,7 @@
             padding: 1rem;
             background: #1e1e38;
             border: 1px solid #444466;
-            border-radius: 12px;
+            border-radius: 14px;
             color: white;
             font-size: 1.1rem;
         }
@@ -143,7 +139,7 @@
         textarea:focus {
             outline: none;
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.3);
+            box-shadow: 0 0 0 4px rgba(157, 78, 221, 0.25);
         }
 
         .row {
@@ -157,7 +153,7 @@
             align-items: center;
             gap: 12px;
             margin: 1.8rem 0;
-            font-size: 1.05rem;
+            color: var(--muted);
         }
 
         input[type="checkbox"] {
@@ -173,9 +169,9 @@
             color: var(--highlight);
             background: rgba(255, 51, 102, 0.12);
             padding: 1.4rem;
-            border-radius: 16px;
+            border-radius: 18px;
             border: 2px solid var(--highlight);
-            margin: 2.2rem 0;
+            margin: 2.5rem 0;
         }
 
         button {
@@ -185,41 +181,41 @@
             color: white;
             border: none;
             border-radius: 16px;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 8px 30px rgba(255, 51, 102, 0.4);
-        }
-
-        button:active {
-            transform: translateY(2px);
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.4);
         }
 
         .gallery h3 {
             color: var(--highlight);
             text-align: center;
-            font-size: 1.7rem;
+            font-size: 1.8rem;
             margin-bottom: 1.5rem;
         }
 
         .gallery img {
             width: 100%;
-            border-radius: 18px;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
         }
 
         footer {
             text-align: center;
-            padding: 3rem 1rem 2rem;
+            padding: 3rem 1rem;
             color: #7777aa;
-            font-size: 0.95rem;
         }
 
-        /* Extra mobile love */
+        /* Mobile fixes */
         @media (max-width: 640px) {
             .name {
-                font-size: 2.4rem;
+                font-size: 2.6rem;
+            }
+
+            .avatar {
+                width: 140px;
+                height: 140px;
             }
 
             .row {
@@ -228,11 +224,7 @@
 
             .form-card,
             .gallery {
-                padding: 1.8rem;
-            }
-
-            .reel img {
-                height: 100px;
+                padding: 2rem;
             }
         }
     </style>
@@ -242,11 +234,12 @@
 
     <!-- Thumbnail Reel -->
     <div class="reel">
-        <img src="thumb1.jpg" alt="My newest dragon" loading="lazy">
-        <img src="thumb2.jpg" alt="Dragon puppet video" loading="lazy">
-        <img src="thumb3.jpg" alt="Cosmic dragon" loading="lazy">
-        <img src="thumb4.jpg" alt="Eclipse dragon" loading="lazy">
-        <img src="thumb5.jpg" alt="The dragons!!!" loading="lazy">
+        <!-- Add your actual thumbnails here -->
+        <img src="thumb-my-newest.jpg" alt="My newest dragon" loading="lazy">
+        <img src="thumb-dragon-video.jpg" alt="Dragon puppet video" loading="lazy">
+        <img src="thumb-cosmic.jpg" alt="Cosmic dragon" loading="lazy">
+        <img src="thumb-eclipse.jpg" alt="Eclipse dragon" loading="lazy">
+        <img src="thumb-the-dragons.jpg" alt="The dragons!!!" loading="lazy">
     </div>
 
     <header>
@@ -255,9 +248,9 @@
         <p class="handle">@M1dnightPuppeteer • YouTube & TikTok</p>
     </header>
 
-    <div class="container">
+    <main>
         <!-- Form -->
-        <div class="form-card">
+        <section class="form-card">
             <h2>Commission a Custom Dragon Puppet</h2>
             <p class="subtitle">Hand-made • Durable cardstock • Fully poseable • Cosmic vibes only</p>
 
@@ -277,32 +270,31 @@
 
                 <div class="checkbox-label">
                     <input type="checkbox" id="specialAbility" name="specialAbility" value="10">
-                    <span>Add Special Ability (+$10)</span>
+                    <span>Add Special Ability (+$10) — moving eye, glow, four-way jaw, etc.</span>
                 </div>
 
                 <label>Reference Image (optional)</label>
                 <input type="file" name="reference" accept="image/*">
 
                 <label>Design Notes</label>
-                <textarea name="notes" rows="5"
-                    placeholder="Galaxy theme? Angry face? Glow-in-the-dark? Tell me everything!"></textarea>
+                <textarea name="notes" rows="5" placeholder="Colors, theme, personality — go wild!"></textarea>
 
                 <div class="total-price">Total: <strong id="totalPrice">$50</strong></div>
 
                 <button type="submit">Submit & Pay with Stripe</button>
             </form>
-        </div>
+        </section>
 
         <!-- Gallery -->
-        <div class="gallery">
+        <section class="gallery">
             <h3>Recent Dragons</h3>
-            <img src="IMG_2952.jpg" alt="Custom galaxy dragon" loading="lazy">
+            <img src="IMG_2952.jpg" alt="Custom dragon puppet" loading="lazy">
             <img src="IMG_2953.jpg" alt="Purple cosmic dragon" loading="lazy">
-        </div>
-    </div>
+        </section>
+    </main>
 
     <footer>
-        Secure Stripe checkout • Free U.S. shipping • 2–4 weeks • Made with star by M1dnight
+        Secure payments via Stripe • Free U.S. shipping • 2–4 weeks • Made with ☆ by M1dnight
     </footer>
 
     <script>
@@ -310,14 +302,14 @@
         const checkbox = document.getElementById("specialAbility");
         const total = document.getElementById("totalPrice");
 
-        function update() {
+        function updatePrice() {
             const base = Number(typeSelect.value);
             const extra = checkbox.checked ? 10 : 0;
             total.textContent = "$" + (base + extra);
         }
-        typeSelect.onchange = update;
-        checkbox.onchange = update;
-        update();
+        typeSelect.onchange = updatePrice;
+        checkbox.onchange = updatePrice;
+        updatePrice();
     </script>
 </body>
 
