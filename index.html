@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>~M1dnight~ Dragon Puppet Commissions</title>
+    <title>~M1dnight~ • Dragon Puppet Commissions</title>
     <style>
         :root {
             --bg: #0a0a14;
@@ -25,58 +25,32 @@
             font-family: system-ui, -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text);
-            min-height: 100vh;
         }
 
-        /* Your original banner – restored! */
         .banner {
             width: 100%;
-            height: 260px;
+            height: 320px;
             object-fit: cover;
-            border-bottom: 5px solid var(--highlight);
-        }
-
-        /* Fixed thumbnail reel – images now actually show */
-        .reel {
-            overflow-x: auto;
-            white-space: nowrap;
-            padding: 16px 12px;
-            background: rgba(0, 0, 0, 0.6);
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-
-        .reel::-webkit-scrollbar {
-            display: none;
-        }
-
-        .reel img {
-            height: 120px;
-            width: auto;
-            border-radius: 16px;
-            margin-right: 14px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
-            object-fit: cover;
-            display: inline-block;
+            display: block;
         }
 
         header {
             text-align: center;
-            padding: 2rem 1rem 3rem;
-            margin-top: -80px;
+            margin-top: -100px;
+            padding: 0 1rem 3rem;
         }
 
         .avatar {
-            width: 180px;
-            height: 180px;
+            width: 200px;
+            height: 200px;
             border-radius: 50%;
-            border: 7px solid var(--accent);
-            box-shadow: 0 0 50px rgba(157, 78, 221, 0.8);
+            border: 8px solid var(--accent);
+            box-shadow: 0 0 60px rgba(157, 78, 221, 0.9);
             object-fit: cover;
         }
 
         .name {
-            font-size: 3.6rem;
+            font-size: 4rem;
             font-weight: 900;
             background: linear-gradient(90deg, #9d4edd, #ff3366);
             -webkit-background-clip: text;
@@ -87,34 +61,34 @@
 
         .handle {
             color: var(--muted);
-            font-size: 1.3rem;
+            font-size: 1.4rem;
         }
 
         main {
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 0 auto;
-            padding: 0 1rem 5rem;
+            padding: 0 1rem 6rem;
             display: grid;
             gap: 3rem;
             grid-template-columns: 1fr;
         }
 
-        @media (min-width: 900px) {
+        @media (min-width: 960px) {
             main {
-                grid-template-columns: 1fr 420px;
+                grid-template-columns: 1fr 460px;
             }
         }
 
         .form-card {
             background: var(--card);
-            padding: 2.css2.8rem;
-            border-radius: 28px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            padding: 3rem;
+            border-radius: 32px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
             border: 1px solid #33334d;
         }
 
         h2 {
-            font-size: 2.1rem;
+            font-size: 2.3rem;
             color: white;
             text-align: center;
             margin-bottom: 1rem;
@@ -123,13 +97,13 @@
         .subtitle {
             text-align: center;
             color: var(--muted);
-            margin-bottom: 2.2rem;
-            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
         }
 
         label {
             display: block;
-            margin: 1.6rem 0 0.7rem;
+            margin: 1.8rem 0 0.8rem;
             color: var(--muted);
             font-weight: 500;
         }
@@ -138,7 +112,7 @@
         select,
         textarea {
             width: 100%;
-            padding: 1.1rem;
+            padding: 1.2rem;
             background: #1e1e38;
             border: 1px solid #444466;
             border-radius: 16px;
@@ -151,67 +125,67 @@
         textarea:focus {
             outline: none;
             border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(157, 78, 221, 0.3);
+            box-shadow: 0 0 0 5px rgba(157, 78, 221, 0.3);
         }
 
         .row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.2rem;
+            gap: 1.5rem;
         }
 
         .checkbox-label {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin: 2rem 0;
+            gap: 16px;
+            margin: 2.2rem 0;
             color: var(--muted);
-            font-size: 1.05rem;
+            font-size: 1.1rem;
         }
 
         input[type="checkbox"] {
             accent-color: var(--highlight);
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
         }
 
         .total-price {
             text-align: center;
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             font-weight: bold;
             color: var(--highlight);
             background: rgba(255, 51, 102, 0.15);
-            padding: 1.6rem;
-            border-radius: 20px;
-            border: 2px solid var(--highlight);
-            margin: 2.8rem 0;
+            padding: 2rem;
+            border-radius: 24px;
+            border: 3px solid var(--highlight);
+            margin: 3rem 0;
         }
 
         button {
             width: 100%;
-            padding: 1.5rem;
+            padding: 1.7rem;
             background: linear-gradient(90deg, var(--highlight), #ff6b9d);
             color: white;
             border: none;
-            border-radius: 18px;
-            font-size: 1.5rem;
+            border-radius: 20px;
+            font-size: 1.6rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 12px 40px rgba(255, 102, 0.5);
+            box-shadow: 0 15px 50px rgba(255, 51, 102, 0.5);
         }
 
         .gallery h3 {
             color: var(--highlight);
             text-align: center;
-            font-size: 1.9rem;
-            margin-bottom: 1.8rem;
+            font-size: 2.1rem;
+            margin-bottom: 2rem;
         }
 
         .gallery img {
             width: 100%;
-            border-radius: 24px;
-            margin-bottom: 2rem;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+            border-radius: 30px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
         }
 
         footer {
@@ -223,20 +197,20 @@
 
         @media (max-width: 640px) {
             .banner {
-                height: 180px;
+                height: 220px;
             }
 
             header {
-                margin-top: -60px;
+                margin-top: -80px;
             }
 
             .avatar {
-                width: 140px;
-                height: 140px;
+                width: 160px;
+                height: 160px;
             }
 
             .name {
-                font-size: 2.8rem;
+                font-size: 3.2rem;
             }
 
             .row {
@@ -245,11 +219,7 @@
 
             .form-card,
             .gallery {
-                padding: 2rem;
-            }
-
-            .reel img {
-                height: 100px;
+                padding: 2.2rem;
             }
         }
     </style>
@@ -257,17 +227,8 @@
 
 <body>
 
-    <!-- Your original banner is back -->
-    <img class="banner" src="Screenshot 2025-12-07 at 7.25.56 PM.png" alt="M1dnight Dragon Banner">
-
-    <!-- Fixed thumbnail reel – replace these with your real thumbnails -->
-    <div class="reel">
-        <img src="thumb1.jpg" alt="My newest dragon" loading="lazy">
-        <img src="thumb2.jpg" alt="Dragon puppet video" loading="lazy">
-        <img src="thumb3.jpg" alt="Cosmic dragon" loading="lazy">
-        <img src="thumb4.jpg" alt="Eclipse dragon" loading="lazy">
-        <img src="thumb5.jpg" alt="The dragons!!!" loading="lazy">
-    </div>
+    <!-- YOUR ORIGINAL BANNER -->
+    <img class="banner" src="Screenshot 2025-12-07 at 7.25.56 PM.png" alt="M1dnight Banner">
 
     <header>
         <img class="avatar" src="Screenshot 2025-12-07 at 7.25.37 PM.png" alt="M1dnight">
@@ -303,8 +264,7 @@
                 <input type="file" name="reference" accept="image/*">
 
                 <label>Design Notes</label>
-                <textarea name="notes" rows="5"
-                    placeholder="Go wild — galaxy themes, glow parts, expressions..."></textarea>
+                <textarea name="notes" rows="6" placeholder="Colors, theme, expressions, anything!"></textarea>
 
                 <div class="total-price">Total: <strong id="totalPrice">$50</strong></div>
 
@@ -314,27 +274,24 @@
 
         <section class="gallery">
             <h3>Recent Dragons</h3>
-            <img src="IMG_2952.jpg" alt="Custom galaxy dragon" loading="lazy">
-            <img src="IMG_2953.jpg" alt="Purple cosmic dragon" loading="lazy">
+            <img src="IMG_2952.jpg" alt="Custom dragon puppet">
+            <img src="IMG_2953.jpg" alt="Purple cosmic dragon">
         </section>
     </main>
 
     <footer>
-        Secure payments via Stripe • Free U.S. shipping • 2–4 weeks • Made with star by M1dnight
+        Secure payments via Stripe • Free U.S. shipping • 2–4 weeks • Made with ☆ by M1dnight
     </footer>
 
     <script>
         const typeSelect = document.getElementById("puppetType");
         const checkbox = document.getElementById("specialAbility");
         const total = document.getElementById("totalPrice");
-        function update() => {
-            const base = Number(typeSelect.value);
-            const extra = checkbox.checked ? 10 : 0;
-            total.textContent = "$" + (base + extra);
-        };
-        typeSelect.onchange = update;
-        checkbox.onchange = update;
-        update();
+        function updatePrice() {
+            total.textContent = "$" + (Number(typeSelect.value) + (checkbox.checked ? 10 : 0));
+        }
+        typeSelect.onchange = checkbox.onchange = updatePrice;
+        updatePrice();
     </script>
 </body>
 
