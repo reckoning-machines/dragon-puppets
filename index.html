@@ -290,6 +290,7 @@
             const hasAddon = checkbox.checked;
             const finalTotal = puppetPrice + (hasAddon ? 10 : 0);
 
+
             // Submit to Formspree
             fetch(form.action, {
                 method: "POST",
