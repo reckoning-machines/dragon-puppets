@@ -237,9 +237,10 @@
 
                 <label>Puppet Type</label>
                 <select name="puppetType" id="puppetType" required>
+                    <option value="15">$15 — Mini Dragon</option>
                     <option value="30">$30 — Round Base</option>
-                    <option value="45">$45 — Standard Paper</option>
-                    <option value="50" selected>$50 — Cardboard</option>
+                    <option value="45">$45 — Standard Cardboard</option>
+                    <option value="50" selected>$50 — Advanced Cardboard</option>
                 </select>
 
                 <div class="checkbox-label">
@@ -263,6 +264,8 @@
             <h3>Recent Dragons</h3>
             <img src="IMG_2952.jpg" alt="Custom dragon puppet">
             <img src="IMG_2953.jpg" alt="Purple cosmic dragon">
+            <img src="IMG_2970.jpg" alt="Mini dragon puppet">
+            <img src="IMG_2971.jpg" alt="Starry dragon puppet">
         </section>
     </main>
 
@@ -270,12 +273,45 @@
         const typeSelect = document.getElementById("puppetType");
         const checkbox = document.getElementById("specialAbility");
         const total = document.getElementById("totalPrice");
+
         function updatePrice() {
             total.textContent = "$" + (Number(typeSelect.value) + (checkbox.checked ? 10 : 0));
         }
+
         typeSelect.onchange = checkbox.onchange = updatePrice;
         updatePrice();
+
+        document.getElementById("commissionForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const data = new FormData(form);
+            const puppetPrice = Number(typeSelect.value);
+            const hasAddon = checkbox.checked;
+            const finalTotal = puppetPrice + (hasAddon ? 10 : 0);
+
+            // Submit to Formspree
+            fetch(form.action, {
+                method: "POST",
+                body: data,
+                headers: { "Accept": "application/json" }
+            }).then(() => {
+                const links = {
+                    15: "https://buy.stripe.com/dRm14gdp004n9w67LLcbC04",
+                    30: "https://buy.stripe.com/test_8x2aEQcFP0eVelB7pN0Ny03",
+                    45: "https://buy.stripe.com/test_00wfZacFP5zf2CT11p0Ny02",
+                    50: "https://buy.stripe.com/test_4gM14g8pz8Lr1yPdOb0Ny01",
+                    60: "https://buy.stripe.com/test_00w3cofS1gdTgtJ5hF0Ny00"
+                };
+
+                const redirectURL = links[finalTotal] || links[puppetPrice];
+                window.location.href = redirectURL;
+            }).catch(() => {
+                alert("There was a problem submitting the form. Please try again.");
+            });
+        });
     </script>
+
 </body>
 
 </html>
