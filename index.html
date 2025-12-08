@@ -2,185 +2,176 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commission Puppets — M1dnight</title>
+    <style>
+        :root {
+            --bg: #0f0f1a;
+            --card: #1a1a2e;
+            --text: #e0e0ff;
+            --muted: #b0b0cc;
+            --accent: #8b5cf6;
+            --highlight: #ff3366;
+            --border: #33334d;
+            --shadow: rgba(0, 0, 0, 0.6);
+        }
 
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Commission Puppets — M1dnight</title>
-        <style>
-            :root {
-                --bg: #0f0f1a;
-                /* Deep space black */
-                --card: #1a1a2e;
-                /* Card background */
-                --text: #e0e0ff;
-                /* Light purple-white text */
-                --muted: #b0b0cc;
-                /* Subtle text */
-                --accent: #8b5cf6;
-                /* Purple accent */
-                --highlight: #ff3366;
-                /* Hot pink/red highlight */
-                --border: #33334d;
-                --shadow: rgba(0, 0, 0, 0.6);
-            }
+        * {
+            box-sizing: border-box;
+        }
 
-            body {
-                margin: 0;
-                font-family: system-ui, -apple-system, sans-serif;
-                background: var(--bg);
-                color: var(--text);
-                min-height: 100vh;
-            }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
 
-            .banner {
-                width: 100%;
-                height: 220px;
-                object-fit: cover;
-                border-bottom: 3px solid var(--highlight);
-            }
+        .banner {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--highlight);
+        }
 
-            .profile {
-                text-align: center;
-                margin-top: -70px;
-            }
+        .profile {
+            text-align: center;
+            margin-top: -70px;
+        }
 
-            .profile img.avatar {
-                border-radius: 50%;
-                width: 140px;
-                height: 140px;
-                border: 5px solid var(--card);
-                box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
-                object-fit: cover;
-            }
+        .profile img.avatar {
+            border-radius: 50%;
+            width: 140px;
+            height: 140px;
+            border: 5px solid var(--card);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            object-fit: cover;
+        }
 
-            .name {
-                font-size: 2.4rem;
-                margin: 1rem 0 0.3rem;
-                background: linear-gradient(90deg, #8b5cf6, #ff3366);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                font-weight: 800;
-            }
+        .name {
+            font-size: 2.4rem;
+            margin: 1rem 0 0.3rem;
+            background: linear-gradient(90deg, #8b5cf6, #ff3366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
 
-            .username {
-                color: var(--muted);
-                font-size: 1.1rem;
-            }
+        .username {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
 
-            .main {
-                max-width: 680px;
-                margin: 2rem auto;
-                padding: 2.5rem;
-                background: var(--card);
-                border-radius: 16px;
-                box-shadow: 0 8px 32px var(--shadow);
-                border: 1px solid var(--border);
-            }
+        .main {
+            max-width: 680px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px var(--shadow);
+            border: 1px solid var(--border);
+        }
 
-            h2 {
-                text-align: center;
-                margin-top: 0;
-                font-size: 2rem;
-                color: #ff99cc;
-            }
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 2rem;
+            color: #ff99cc;
+        }
 
-            form label {
-                display: block;
-                margin: 1.4rem 0 0.4rem;
-                color: var(--muted);
-                font-weight: 500;
-            }
+        form label {
+            display: block;
+            margin: 1.4rem 0 0.4rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
 
-            form input[type="text"],
-            form input[type="email"],
-            form select,
-            form textarea {
-                width: 100%;
-                padding: 0.9rem;
-                font-size: 1rem;
-                background: #16213e;
-                border: 1px solid var(--border);
-                border-radius: 10px;
-                color: var(--text);
-                box-sizing: border-box;
-            }
+        form input[type="text"],
+        form input[type="email"],
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 0.9rem;
+            font-size: 1rem;
+            background: #16213e;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+        }
 
-            form input::placeholder,
-            form textarea::placeholder {
-                color: #66668a;
-            }
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+        }
 
-            form input:focus,
-            form select:focus,
-            form textarea:focus {
-                outline: none;
-                border-color: var(--accent);
-                box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
-            }
+        form input::placeholder,
+        form textarea::placeholder {
+            color: #66668a;
+        }
 
-            form input[type="file"] {
-                margin-top: 0.6rem;
-                color: var(--muted);
-            }
+        form .row {
+            display: flex;
+            gap: 1.2rem;
+        }
 
-            form .row {
-                display: flex;
-                gap: 1.2rem;
-            }
+        form .row>div {
+            flex: 1;
+        }
 
-            form .row>div {
-                flex: 1;
-            }
+        .total-price {
+            font-size: 1.5rem;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(255, 51, 102, 0.15);
+            border-radius: 12px;
+            border: 1px solid var(--highlight);
+            color: var(--highlight);
+            font-weight: bold;
+        }
 
-            .total-price {
-                font-size: 1.5rem;
-                text-align: center;
-                margin: 2rem 0;
-                padding: 1rem;
-                background: rgba(255, 51, 102, 0.15);
-                border-radius: 12px;
-                border: 1px solid var(--highlight);
-                color: var(--highlight);
-                font-weight: bold;
-            }
+        button {
+            width: 100%;
+            background: linear-gradient(90deg, var(--highlight), #ff6b9d);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 1rem;
+            box-shadow: 0 6px 20px rgba(255, 51, 102, 0.4);
+            transition: all 0.3s ease;
+        }
 
-            button {
-                display: block;
-                width: 100%;
-                background: linear-gradient(90deg, var(--highlight), #ff6b9d);
-                color: white;
-                font-size: 1.3rem;
-                font-weight: bold;
-                padding: 1.2rem;
-                border: none;
-                border-radius: 12px;
-                cursor: pointer;
-                margin-top: 1rem;
-                box-shadow: 0 6px 20px rgba(255, 51, 102, 0.4);
-                transition: all 0.3s;
-            }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.6);
+        }
 
-            button:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 10px 30px rgba(255, 51, 102, 0.6);
-            }
+        .footer {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #7777aa;
+            margin: 4rem 1rem 2rem;
+        }
 
-            .footer {
-                text-align: center;
-                font-size: 0.95rem;
-                color: #7777aa;
-                margin: 4rem 1rem 2rem;
-            }
-
-            /* Special checkbox styling */
-            input[type="checkbox"] {
-                accent-color: var(--highlight);
-                width: 20px;
-                height: 20px;
-            }
-        </style>
-    </head>
+        input[type="checkbox"] {
+            accent-color: var(--highlight);
+            width: 20px;
+            height: 20px;
+            margin-top: 0;
+        }
+    </style>
+</head>
 
 <body>
     <img class="banner" src="Screenshot 2025-12-07 at 7.25.56 PM.png" alt="Galaxy Banner" />
@@ -193,46 +184,46 @@
 
     <div class="main">
         <h2>Commission a Custom Dragon Puppet</h2>
-        <p style="text-align:center; color:var(--muted)">
+        <p style="text-align:center; color:var(--muted);">
             Hand-crafted cosmic dragons · Durable layered cardstock · Fully poseable
         </p>
 
         <form id="commissionForm" action="https://formspree.io/f/xzznadjr" method="POST" enctype="multipart/form-data">
             <div class="row">
                 <div>
-                    <label>Name</label>
-                    <input type="text" name="name" placeholder="Your name" required />
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required />
                 </div>
                 <div>
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="you@domain.com" required />
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@domain.com" required />
                 </div>
             </div>
 
-            <label>Puppet Type</label>
+            <label for="puppetType">Puppet Type</label>
             <select name="puppetType" id="puppetType" required>
                 <option value="30">$30 — Round Base (Classic)</option>
                 <option value="45">$45 — Standard Cardboard</option>
-                <option value="50">$50 — Advanced Cardboard (Most Popular)</option>
+                <option value="50" selected>$50 — Advanced Cardboard (Most Popular)</option>
             </select>
 
-            <label style="display:flex; align-items:center; gap:10px; margin-top:1.5rem">
+            <label style="display:flex; align-items:center; gap:10px; margin-top:1.5rem;">
                 <input type="checkbox" id="specialAbility" name="specialAbility" value="10" />
                 <span>Add Special Ability (+$10) — Moving eye, four-way jaw, glow parts, etc.</span>
             </label>
 
-            <label>Reference Image (optional but recommended)</label>
-            <input type="file" name="reference" accept="image/*" />
+            <label for="reference">Reference Image (optional but recommended)</label>
+            <input type="file" id="reference" name="reference" accept="image/*" />
 
-            <label>Design Notes / Colors / Theme</label>
-            <textarea name="notes" rows="6"
-                placeholder="Galaxy theme? Specific colors? Angry/silly expression? Let me know everything!"></textarea>
+            <label for="notes">Design Notes / Colors / Theme</label>
+            <textarea id="notes" name="notes" rows="6"
+                placeholder="Galaxy theme? Specific colors? Angry/silly expression? Tell me everything!"></textarea>
 
             <div class="total-price">
-                Total: <strong id="totalPrice">$30</strong>
+                Total: <strong id="totalPrice">$50</strong>
             </div>
 
-            <button type="submit">Submit & Pay with Stripe →</button>
+            <button type="submit">Submit & Pay with Stripe</button>
         </form>
     </div>
 
@@ -254,13 +245,13 @@
         typeSelect.addEventListener("change", updatePrice);
         specialCheckbox.addEventListener("change", updatePrice);
 
-        // Initial calculation
+        // Run on page load
         updatePrice();
 
-        // Form submission → redirect to correct Stripe link
+        // Form submit → send to Formspree then redirect to correct Stripe link
         document.getElementById("commissionForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const data = new FormData(this);
+            const form = new FormData(this);
 
             const base = Number(typeSelect.value);
             const addon = specialCheckbox.checked ? 10 : 0;
@@ -269,18 +260,22 @@
             fetch(this.action, {
                 method: "POST",
                 body: data,
-                headers: { "Accept": "application/json" }
-            }).then(() => {
-                const links = {
-                    30: "https://buy.stripe.com/...", // replace with your real links
-                    40: "https://buy.stripe.com/test_XXX", // $30 + $10
-                    45: "https://buy.stripe.com/test_YYY",
-                    50: "https://buy.stripe.com/test_ZZZ",
-                    55: "https://buy.stripe.com/test_AAA", // $45 + $10
-                    60: "https://buy.stripe.com/test_BBB"  // $50 + $10
-                };
-                window.location.href = links[total] || links[base];
-            }).catch(() => alert("Form submission failed — please try again."));
+                headers: { "Accept": "application/json"application/ json" }
+            })
+                .then(() => {
+                    const links = {
+                        30: "https://buy.stripe.com/your_30_link",
+                        40: "https://buy.stripe.com/your_40_link",
+                        45: "https://buy.stripe.com/your_45_link",
+                        50: "https://buy.stripe.com/your_50_link",
+                        55: "https://buy.stripe.com/your_55_link",
+                        60: "https://buy.stripe.com/your_60_link"
+                    };
+                    window.location.href = links[total] || links[base];
+                })
+                .catch(() => {
+                    alert("Form submission failed. Please try again or DM me!");
+                });
         });
     </script>
 </body>
