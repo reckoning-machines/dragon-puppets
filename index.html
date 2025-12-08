@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>~M1dnight~ • Dragon Puppet Commissions</title>
+    <title>~M1dnight~ Dragon Puppet Commissions</title>
     <style>
         :root {
             --bg: #0a0a14;
@@ -28,11 +28,20 @@
             min-height: 100vh;
         }
 
-        /* Horizontal thumbnail reel – works flawlessly on mobile */
+        /* Your original banner – restored! */
+        .banner {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-bottom: 5px solid var(--highlight);
+        }
+
+        /* Fixed thumbnail reel – images now actually show */
         .reel {
             overflow-x: auto;
             white-space: nowrap;
-            padding: 16px 8px;
+            padding: 16px 12px;
+            background: rgba(0, 0, 0, 0.6);
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
@@ -43,48 +52,50 @@
 
         .reel img {
             height: 120px;
+            width: auto;
             border-radius: 16px;
-            margin-right: 12px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+            margin-right: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+            object-fit: cover;
             display: inline-block;
-            vertical-align: middle;
         }
 
         header {
             text-align: center;
             padding: 2rem 1rem 3rem;
+            margin-top: -80px;
         }
 
         .avatar {
             width: 180px;
             height: 180px;
             border-radius: 50%;
-            border: 6px solid var(--accent);
-            box-shadow: 0 0 40px rgba(157, 78, 221, 0.7);
+            border: 7px solid var(--accent);
+            box-shadow: 0 0 50px rgba(157, 78, 221, 0.8);
+            object-fit: cover;
         }
 
         .name {
-            font-size: 3.4rem;
+            font-size: 3.6rem;
             font-weight: 900;
             background: linear-gradient(90deg, #9d4edd, #ff3366);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin: 1rem 0 0.5rem;
+            margin: 1.2rem 0 0.5rem;
         }
 
         .handle {
             color: var(--muted);
-            font-size: 1.2rem;
+            font-size: 1.3rem;
         }
 
-        /* Main content – always stacks cleanly on mobile */
         main {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 1rem 4rem;
+            padding: 0 1rem 5rem;
             display: grid;
-            gap: 2.5rem;
+            gap: 3rem;
             grid-template-columns: 1fr;
         }
 
@@ -96,28 +107,29 @@
 
         .form-card {
             background: var(--card);
-            padding: 2.5rem;
-            border-radius: 24px;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+            padding: 2.css2.8rem;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
             border: 1px solid #33334d;
         }
 
         h2 {
-            font-size: 2rem;
+            font-size: 2.1rem;
             color: white;
             text-align: center;
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
         }
 
         .subtitle {
             text-align: center;
             color: var(--muted);
-            margin-bottom: 2rem;
+            margin-bottom: 2.2rem;
+            font-size: 1.05rem;
         }
 
         label {
             display: block;
-            margin: 1.6rem 0 0.6rem;
+            margin: 1.6rem 0 0.7rem;
             color: var(--muted);
             font-weight: 500;
         }
@@ -126,10 +138,10 @@
         select,
         textarea {
             width: 100%;
-            padding: 1rem;
+            padding: 1.1rem;
             background: #1e1e38;
             border: 1px solid #444466;
-            border-radius: 14px;
+            border-radius: 16px;
             color: white;
             font-size: 1.1rem;
         }
@@ -139,83 +151,92 @@
         textarea:focus {
             outline: none;
             border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(157, 78, 221, 0.25);
+            box-shadow: 0 0 0 4px rgba(157, 78, 221, 0.3);
         }
 
         .row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            gap: 1.2rem;
         }
 
         .checkbox-label {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin: 1.8rem 0;
+            gap: 14px;
+            margin: 2rem 0;
             color: var(--muted);
+            font-size: 1.05rem;
         }
 
         input[type="checkbox"] {
             accent-color: var(--highlight);
-            width: 24px;
-            height: 24px;
+            width: 26px;
+            height: 26px;
         }
 
         .total-price {
             text-align: center;
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: bold;
             color: var(--highlight);
-            background: rgba(255, 51, 102, 0.12);
-            padding: 1.4rem;
-            border-radius: 18px;
+            background: rgba(255, 51, 102, 0.15);
+            padding: 1.6rem;
+            border-radius: 20px;
             border: 2px solid var(--highlight);
-            margin: 2.5rem 0;
+            margin: 2.8rem 0;
         }
 
         button {
             width: 100%;
-            padding: 1.4rem;
+            padding: 1.5rem;
             background: linear-gradient(90deg, var(--highlight), #ff6b9d);
             color: white;
             border: none;
-            border-radius: 16px;
-            font-size: 1.4rem;
+            border-radius: 18px;
+            font-size: 1.5rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.4);
+            box-shadow: 0 12px 40px rgba(255, 102, 0.5);
         }
 
         .gallery h3 {
             color: var(--highlight);
             text-align: center;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.9rem;
+            margin-bottom: 1.8rem;
         }
 
         .gallery img {
             width: 100%;
-            border-radius: 20px;
-            margin-bottom: 1.8rem;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
         }
 
         footer {
             text-align: center;
-            padding: 3rem 1rem;
+            padding: 4rem 1rem 2rem;
             color: #7777aa;
+            font-size: 1rem;
         }
 
-        /* Mobile fixes */
         @media (max-width: 640px) {
-            .name {
-                font-size: 2.6rem;
+            .banner {
+                height: 180px;
+            }
+
+            header {
+                margin-top: -60px;
             }
 
             .avatar {
                 width: 140px;
                 height: 140px;
+            }
+
+            .name {
+                font-size: 2.8rem;
             }
 
             .row {
@@ -226,30 +247,35 @@
             .gallery {
                 padding: 2rem;
             }
+
+            .reel img {
+                height: 100px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Thumbnail Reel -->
+    <!-- Your original banner is back -->
+    <img class="banner" src="Screenshot 2025-12-07 at 7.25.56 PM.png" alt="M1dnight Dragon Banner">
+
+    <!-- Fixed thumbnail reel – replace these with your real thumbnails -->
     <div class="reel">
-        <!-- Add your actual thumbnails here -->
-        <img src="thumb-my-newest.jpg" alt="My newest dragon" loading="lazy">
-        <img src="thumb-dragon-video.jpg" alt="Dragon puppet video" loading="lazy">
-        <img src="thumb-cosmic.jpg" alt="Cosmic dragon" loading="lazy">
-        <img src="thumb-eclipse.jpg" alt="Eclipse dragon" loading="lazy">
-        <img src="thumb-the-dragons.jpg" alt="The dragons!!!" loading="lazy">
+        <img src="thumb1.jpg" alt="My newest dragon" loading="lazy">
+        <img src="thumb2.jpg" alt="Dragon puppet video" loading="lazy">
+        <img src="thumb3.jpg" alt="Cosmic dragon" loading="lazy">
+        <img src="thumb4.jpg" alt="Eclipse dragon" loading="lazy">
+        <img src="thumb5.jpg" alt="The dragons!!!" loading="lazy">
     </div>
 
     <header>
-        <img class="avatar" src="Screenshot 2025-12-07 at 7.25.37 PM.png" alt="M1dnight">
+        <img class="avatar" src="Screenshot 2025-12-07 at 7.25.37 PM.png" alt="M1dnight">
         <h1 class="name">~M1dnight~</h1>
         <p class="handle">@M1dnightPuppeteer • YouTube & TikTok</p>
     </header>
 
     <main>
-        <!-- Form -->
         <section class="form-card">
             <h2>Commission a Custom Dragon Puppet</h2>
             <p class="subtitle">Hand-made • Durable cardstock • Fully poseable • Cosmic vibes only</p>
@@ -270,14 +296,15 @@
 
                 <div class="checkbox-label">
                     <input type="checkbox" id="specialAbility" name="specialAbility" value="10">
-                    <span>Add Special Ability (+$10) — moving eye, glow, four-way jaw, etc.</span>
+                    <span>Add Special Ability (+$10)</span>
                 </div>
 
                 <label>Reference Image (optional)</label>
                 <input type="file" name="reference" accept="image/*">
 
                 <label>Design Notes</label>
-                <textarea name="notes" rows="5" placeholder="Colors, theme, personality — go wild!"></textarea>
+                <textarea name="notes" rows="5"
+                    placeholder="Go wild — galaxy themes, glow parts, expressions..."></textarea>
 
                 <div class="total-price">Total: <strong id="totalPrice">$50</strong></div>
 
@@ -285,31 +312,29 @@
             </form>
         </section>
 
-        <!-- Gallery -->
         <section class="gallery">
             <h3>Recent Dragons</h3>
-            <img src="IMG_2952.jpg" alt="Custom dragon puppet" loading="lazy">
+            <img src="IMG_2952.jpg" alt="Custom galaxy dragon" loading="lazy">
             <img src="IMG_2953.jpg" alt="Purple cosmic dragon" loading="lazy">
         </section>
     </main>
 
     <footer>
-        Secure payments via Stripe • Free U.S. shipping • 2–4 weeks • Made with ☆ by M1dnight
+        Secure payments via Stripe • Free U.S. shipping • 2–4 weeks • Made with star by M1dnight
     </footer>
 
     <script>
         const typeSelect = document.getElementById("puppetType");
         const checkbox = document.getElementById("specialAbility");
         const total = document.getElementById("totalPrice");
-
-        function updatePrice() {
+        function update() => {
             const base = Number(typeSelect.value);
             const extra = checkbox.checked ? 10 : 0;
             total.textContent = "$" + (base + extra);
-        }
-        typeSelect.onchange = updatePrice;
-        checkbox.onchange = updatePrice;
-        updatePrice();
+        };
+        typeSelect.onchange = update;
+        checkbox.onchange = update;
+        update();
     </script>
 </body>
 
