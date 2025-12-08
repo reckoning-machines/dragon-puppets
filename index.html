@@ -3,104 +3,227 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Commission Puppets — M1dnight</title>
     <style>
-        body {
-            font-family: sans-serif;
-            text-align: center;
-            padding: 2rem;
-            background: #fdf6f0;
-            color: #222;
+        :root {
+            --bg: #f9f9f9;
+            --accent: #4a4a4a;
+            --highlight: #ff4d4f;
+            --light: #fff;
+            --shadow: rgba(0, 0, 0, 0.1);
         }
 
-        h1 {
-            color: #aa0000;
-            margin-bottom: 0.25em;
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--accent);
+        }
+
+        .banner {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .profile {
+            text-align: center;
+            margin-top: -60px;
+        }
+
+        .profile img.avatar {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            border: 4px solid white;
+            object-fit: cover;
+        }
+
+        .name {
+            font-size: 2rem;
+            margin: 0.5rem 0 0;
+        }
+
+        .username {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .main {
+            max-width: 640px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
         }
 
         h2 {
-            margin-top: 2em;
-            color: #444;
+            text-align: center;
+            margin-top: 0;
         }
 
-        p {
-            max-width: 600px;
-            margin: 0.5em auto;
-            font-size: 1.1rem;
+        form label {
+            display: block;
+            margin: 1rem 0 0.3rem;
         }
 
-        .btn-order {
-            background: #ff4d4f;
-            color: white;
-            padding: 1rem 2rem;
-            font-size: 1.25rem;
-            border: none;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            margin-top: 1rem;
-        }
-
-        .btn-order:hover {
-            background: #e43e3f;
-        }
-
-        .gallery {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin: 2rem auto;
-            max-width: 400px;
-        }
-
-        .gallery img {
+        form input[type="text"],
+        form input[type="email"],
+        form select,
+        form textarea {
             width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        form input[type="file"] {
+            margin-top: 0.5rem;
+        }
+
+        form .row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .total-price {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            background: var(--highlight);
+            color: white;
+            font-size: 1.2rem;
+            padding: 1rem;
+            border: none;
             border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e03d3d;
         }
 
         .footer {
-            margin-top: 3rem;
+            text-align: center;
             font-size: 0.9rem;
-            color: #666;
+            color: #777;
+            margin-top: 3rem;
         }
     </style>
 </head>
 
 <body>
-    <h1>Commission Puppets</h1>
-    <p><strong>Dragon Puppets built to order</strong> by <a href="https://www.youtube.com/@M1dnightpuppeteer"
-            target="_blank">@M1dnightpuppeteer</a> on YouTube and TikTok.</p>
-    <p><strong>Only $45</strong> — includes free shipping anywhere in the U.S.A</p>
+    <!-- Banner -->
+    <img class="banner" src="Screenshot 2025-12-07 at 7.25.56 PM.png" alt="Banner" />
 
-    <button class="btn-order" onclick="location.href='https://buy.stripe.com/test_bJefZg0Ea1jY7nF3STg3601'">
-        🐉 Order Your Dragon Puppet
-    </button>
-
-    <p class="footer">Payments processed securely via Stripe</p>
-
-    <h2>What's Included</h2>
-    <p><strong>Contains:</strong> Hot glue, Paper, Cardboard, Alcohol marker ink.</p>
-    <p>My dragon puppets are <strong>triple layered</strong>, which means I glue 2 extra pieces of cardstock onto the
-        normal paper to make it very durable.</p>
-
-    <h2>Hi, I'm M1dnight</h2>
-    <p>Hello! My name is <strong>M1dnight</strong> and I have been making dragon puppets for 2 years. I’m trying to
-        spread my art with others who want it &lt;3</p>
-    <p>If you buy one, please know you have done a lot for me.</p>
-
-    <h2>Pricing Options</h2>
-    <p>• <strong>$30</strong> — Round base or cup base dragon<br />
-        • <strong>$45</strong> — Full cardboard dragon (default)<br />
-        • <strong>$50</strong> — Advanced cardboard dragon (includes extra detail)<br />
-        • <strong>+$10</strong> — Special ability (e.g. moving eye, four jaw, etc.)</p>
-
-    <div class="gallery">
-        <img src="IMG_2953.jpg" alt="Dragon Puppet 1" />
-        <img src="IMG_2952.jpg" alt="Dragon Puppet 2" />
+    <!-- Avatar and Name -->
+    <div class="profile">
+        <img class="avatar" src="Screenshot 2025-12-07 at 7.25.37 PM.png" alt="Avatar" />
+        <div class="name">~M1dnight~</div>
+        <div class="username">@M1dnightPuppeteer on YouTube and TikTok</div>
     </div>
 
-    <p class="footer">Enjoy your puppet (if you buy one), and thank you for reading!</p>
+    <div class="main">
+        <h2>Commission a Custom Dragon Puppet</h2>
+        <p style="text-align:center">
+            Choose your puppet type, upload a reference image, and I’ll get to work!
+            All puppets are hand-made, durable, and layered with cardstock.
+        </p>
+
+        <form id="commissionForm" action="https://formspree.io/f/xzznadjr" method="POST" enctype="multipart/form-data">
+
+            <div class="row">
+                <div style="flex:1">
+                    <label>Name</label>
+                    <input type="text" name="name" required />
+                </div>
+                <div style="flex:1">
+                    <label>Email</label>
+                    <input type="email" name="email" required />
+                </div>
+            </div>
+
+            <label>Puppet Type</label>
+            <select name="puppetType" id="puppetType" required>
+                <option value="30">$30 — Round Base</option>
+                <option value="45">$45 — Standard Cardboard</option>
+                <option value="50">$50 — Advanced Cardboard</option>
+            </select>
+
+            <label>
+                <input type="checkbox" id="specialAbility" name="specialAbility" value="10" />
+                Add Special Ability (+$10): Moving eye, four jaw, etc.
+            </label>
+
+            <label>Upload Reference Image (optional)</label>
+            <input type="file" name="reference" accept="image/*" />
+
+            <label>Design Notes</label>
+            <textarea name="notes" rows="5" placeholder="Colors, shape, expressions, themes..."></textarea>
+
+            <div class="total-price">
+                Total Price: <strong id="totalPrice">$30</strong>
+            </div>
+
+            <button type="submit">Submit Commission & Proceed to Payment</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        Payments processed securely via Stripe · Free U.S. shipping · Art by M1dnight
+    </div>
+
+    <script>
+        const form = document.getElementById("commissionForm");
+        const typeSelect = document.getElementById("puppetType");
+        const specialCheckbox = document.getElementById("specialAbility");
+        const priceDisplay = document.getElementById("totalPrice");
+
+        function updatePrice() {
+            const base = Number(typeSelect.value);
+            const addon = specialCheckbox.checked ? 10 : 0;
+            priceDisplay.textContent = "$" + (base + addon);
+        }
+
+        typeSelect.addEventListener("change", updatePrice);
+        specialCheckbox.addEventListener("change", updatePrice);
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const data = new FormData(form);
+            const base = Number(typeSelect.value);
+            const addon = specialCheckbox.checked ? 10 : 0;
+            const total = base + addon;
+
+            // Submit to Formspree
+            fetch(form.action, {
+                method: "POST",
+                body: data,
+                headers: { "Accept": "application/json" },
+            }).then(() => {
+                const links = {
+                    30: "https://buy.stripe.com/test_8x2aEQcFP0eVelB7pN0Ny03",
+                    45: "https://buy.stripe.com/test_00wfZacFP5zf2CT11p0Ny02",
+                    50: "https://buy.stripe.com/test_4gM14g8pz8Lr1yPdOb0Ny01",
+                    60: "https://buy.stripe.com/test_00w3cofS1gdTgtJ5hF0Ny00"
+                };
+
+                const redirectURL = links[total] || links[base];
+                window.location.href = redirectURL;
+            }).catch(() => {
+                alert("Something went wrong submitting the form.");
+            });
+        });
+    </script>
 </body>
 
 </html>
